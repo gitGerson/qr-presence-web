@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -33,12 +34,13 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       lang="en"
     >
-      <body>
+      <body className="flex min-h-screen flex-col">
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
         <SiteHeader />
-        {children}
+        <div className="flex-1">{children}</div>
+        <SiteFooter />
       </body>
     </html>
   );
