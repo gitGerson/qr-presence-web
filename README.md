@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# QR Presence
 
-## Getting Started
+A portfolio attendance app built with Next.js, TypeScript, QR scanning, and Google Sheets. Participants register for a reusable QR code; operators scan it to record attendance.
 
-First, run the development server:
+## Requirements
+
+- Node.js 20 or newer
+- Google Sheets API service account
+- A spreadsheet shared with the service account as Editor
+
+Create two sheets with exact headers:
+
+- `RegisteredUsers`: `id`, `name`, `uniqueCode`, `qrPayload`, `registeredAt`
+- `Presences`: `id`, `userId`, `name`, `uniqueCode`, `status`, `scannedAt`
+
+## Local Setup
 
 ```bash
+npm install
+copy .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set `GOOGLE_SHEET_ID`, `GOOGLE_CLIENT_EMAIL`, and `GOOGLE_PRIVATE_KEY` in `.env.local`. Store private-key line breaks as `\n`. Never use a `NEXT_PUBLIC_` prefix.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open `http://localhost:3000`. Camera access requires localhost or HTTPS.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Quality Checks
 
-## Learn More
+```bash
+npm run test
+npm run lint
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+For Vercel, add the same environment variables in Project Settings and verify camera permission and real Sheets writes on the HTTPS deployment.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## MVP Constraints
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This is an unauthenticated portfolio demo. Each deliberate scan appends a presence row, including repeated scans from the same participant. Use authentication, attendance sessions, and a transactional database for production.
